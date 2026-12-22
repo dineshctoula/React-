@@ -33,3 +33,48 @@ console.log(greet())
 console.log(greet("Dinesh"))
 
 
+
+
+// objects in react 
+
+const user={name:"Dinesh", age:25, isAdmin:true}
+console.log(user.name,user.age, user.isAdmin)
+
+
+const older={ ...user, age:3}
+console.log(older)
+// ... operator ley chae value copy garna milcha, tyo chai original object ma change gardaina
+console.log(user.age)
+
+
+
+// arrays in js 
+
+
+const fruits=["apple","banana","orange"]
+console.log(fruits[0],fruits[1],fruits[2])
+console.log(fruits.length)
+fruits.push("grapes")
+console.log(fruits)
+fruits.pop()
+console.log(fruits)
+
+
+// lists in js 
+
+
+const tasks=[
+    {id:1, text:"Do laundry", completed:false},
+    {id:2, text:"Clean room", completed:true},
+    {id:3, text:"Buy groceries", completed:false}
+
+]
+const title=tasks.map((task)=>task.text)
+console.log(title)
+const open=tasks.filter((task)=>!task.completed)
+console.log(open)
+
+
+const task=tasks.find((task)=>task.id===2)
+console.log(task)
+
