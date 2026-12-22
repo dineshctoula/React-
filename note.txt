@@ -1,0 +1,7 @@
+day 1: how the page starts
+- index.html < div id= root >
+- main.jsx ma CreateRoot
+- render </app>
+-app return jsxt
+- the page you see
+
