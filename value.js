@@ -78,3 +78,25 @@ console.log(open)
 const task=tasks.find((task)=>task.id===2)
 console.log(task)
 
+
+
+// condition in js 
+
+
+const user1={name:"Dinesh", age:25, isAdmin:true}
+const loggedIn=true
+
+console.log(loggedIn ? `Hello ${user1.name}` : "Please log in"       )
+console.log(user1.isAdmin ? "You have admin access" : "You are not an admin"    )
+console.log(user1.age>=18 ? "You are an adult" : "You are a minor"    )
+
+
+// math.js
+
+export const TAX=0.1    
+export function withTax(price){
+    return price*(1+TAX)
+}
+export default function withoutTax(price){
+    return price
+}
