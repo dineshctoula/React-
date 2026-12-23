@@ -5,3 +5,7 @@ day 1: how the page starts
 -app return jsxt
 - the page you see
 
+
+day 2:
+
+<> </> - hameley sabai tag lai yesto bracket bhitra wrap garnu parxah
