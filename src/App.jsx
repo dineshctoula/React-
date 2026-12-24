@@ -1,67 +1,30 @@
 
-function ProfileCard({
-  image,
-  name,
-  role,
-  bio,
-  skills,
-  online = false
-}) {
-  return (
-    <div className="profile-card">
-      <img src={image} alt={name} />
+import { useState } from 'react';
 
-      <h2>
-        {name} - {role}
-
-        {online && (
-          <span className="online-indicator"> Online</span>
-        )}
-      </h2>
-
-      <p>{bio}</p>
-
-      <p>Skills: {skills.join(", ")}</p>
-    </div>
-  );
-}
-
-// Box Component
-function Box({ title, children }) {
-  return (
-    <section className="box">
-      <h3>{title}</h3>
-      {children}
-    </section>
-  );
-}
-
-// Main App Component
 function App() {
+  const [count, setCount] = useState(0);
+  const [name, setName] = useState('John Doe');
+  function handleClick() {
+    setCount(count + 1);
+  }
+
   return (
-    <div className="App">
-      <h1>Profile Cards</h1>
+    <div>
+      <h1>Hello React</h1>
 
-      <ProfileCard
-        image="https://via.placeholder.com/150"
-        name="John Doe"
-        role="Frontend Developer"
-        bio="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        skills={["JavaScript", "React", "CSS"]}
-        online={true}
-      />
+      <h2>Count: {count}</h2>
 
-      <ProfileCard
-        image="https://via.placeholder.com/150"
-        name="Jane Smith"
-        role="Backend Developer"
-        bio="Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-        skills={["Node.js", "NestJS", "MongoDB"]}
-      />
-
-      <Box title="About Us">
-        <p>Welcome to our profile cards!</p>
-      </Box>
+      <button onClick={handleClick}>
+        Click me
+      </button>
+      <button onClick={() => setCount(count - 1)}>
+        Decrease
+      </button>
+      <button onClick={() => setCount(0)}>
+        Reset
+      </button>
+<input type="text" value={name} onChange={(e) => setName(e.target.value)}  placeholder="Enter your name"/>
+<p>Hello, {name}! </p>
     </div>
   );
 }
