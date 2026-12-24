@@ -1,45 +1,74 @@
 
 import { useState } from 'react';
 
-const items = [
-  { id: 1, name: 'item1', price: 100, inStock: true },
-  { id: 2, name: 'item2', price: 200, inStock: false },
-  { id: 3, name: 'item3', price: 300, inStock: true },
-  { id: 4, name: 'item4', price: 400, inStock: false },
-];
-
 function App() {
-  // Get only items that are in stock
-  const availableItems = items.filter(item => item.inStock);
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    plan: 'free',
+    agree: false
+  });
 
-  // State to control the checkbox
-  const [onlyAvailable, setOnlyAvailable] = useState(false);
-
-  // Decide which items to display
-  const shown = onlyAvailable ? availableItems : items;
+  function handleSubmit(e) {
+    e.preventDefault();
+    console.log(form);
+    alert('Form submitted successfully!');
+  }
 
   return (
-    <div className="App">
-      <h1>Items List</h1>
+    <form className="card" onSubmit={handleSubmit}>
+      <h1>Sign Up</h1>
+
+      <label htmlFor="name">Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        value={form.name}
+        onChange={(e) =>
+          setForm({ ...form, name: e.target.value })
+        }
+      />
+
+      <label htmlFor="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        value={form.email}
+        onChange={(e) =>
+          setForm({ ...form, email: e.target.value })
+        }
+      />
+
+      <label htmlFor="plan">Plan</label>
+      <select
+        id="plan"
+        name="plan"
+        value={form.plan}
+        onChange={(e) =>
+          setForm({ ...form, plan: e.target.value })
+        }
+      >
+        <option value="free">Free</option>
+        <option value="premium">Premium</option>
+      </select>
 
       <label>
         <input
           type="checkbox"
-          checked={onlyAvailable}
-          onChange={() => setOnlyAvailable(!onlyAvailable)}
+          checked={form.agree}
+          onChange={(e) =>
+            setForm({ ...form, agree: e.target.checked })
+          }
         />
-        Show only available items
+        I agree to the terms and conditions.
       </label>
 
-      <ul>
-        {shown.map(item => (
-          <li key={item.id}>
-            {item.name} - ${item.price} - 
-            {item.inStock ? 'In Stock' : 'Out of Stock'}
-          </li>
-        ))}
-      </ul>
-    </div>
+      <button type="submit">Sign Up</button>
+
+      <pre>{JSON.stringify(form, null, 2)}</pre>
+    </form>
   );
 }
 
