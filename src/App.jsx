@@ -1,45 +1,60 @@
 
 import { useState, useEffect } from 'react';
 
-function Timer() {
-  const [seconds, setSeconds] = useState(0);
+const API =
+  'https://api.openweathermap.org/data/2.5/weather?q=London&units=metric&appid=YOUR_ACTUAL_API_KEY';
+function App() {
+  const [weather, setWeather] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setSeconds((prevSeconds) => prevSeconds + 1);
-    }, 1000);
+    async function fetchWeather() {
+      try {
+        const response = await fetch(API);
 
-    return () => {
-      clearInterval(interval);
-    };
+        if (!response.ok) {
+          throw new Error('Failed to fetch weather data');
+        }
+
+        const data = await response.json();
+
+        setWeather(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchWeather();
   }, []);
 
-  return (
-    <div>
-      <h2>Timer</h2>
-      <p>Seconds: {seconds}</p>
-    </div>
-  );
-}
+  if (loading) {
+    return <h2>Loading weather...</h2>;
+  }
 
-function App() {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    document.title = `Count changed: ${count}`;
-  }, [count]);
+  if (error) {
+    return <h2>Error: {error}</h2>;
+  }
 
   return (
     <div className="card">
-      <h1>Effects</h1>
+      <h1>Weather App</h1>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <h2>{weather.name}</h2>
 
-      <p>Count: {count}</p>
+      <p>
+        Temperature: {Math.round(weather.main.temp - 273.15)}°C
+      </p>
 
-      <Timer />
+      <p>
+        Weather: {weather.weather[0].description}
+      </p>
+
+      <p>
+        Humidity: {weather.main.humidity}%
+      </p>
     </div>
   );
 }
