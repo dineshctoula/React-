@@ -1,29 +1,43 @@
-#root {
-  width: 100%;
-  min-height: 100vh;
-  background-color: #ffffff;
-  color: #213547;
+.plans{
+  display: flex;
+  flex-direction: column  ;
+  gap: 20px;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.plan{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: pink;
 }
 
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+
+.plan h2, .plan p{
+  margin: 0;
 }
 
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.price{
+  font-size: 24px;
+  font-weight: bold;
 }
 
-.card {
-  padding: 2em;
+.plan.active{
+  background-color: lightgreen;
+  border: 2px solid green;
 }
 
-.read-the-docs {
-  color: #888;
+
+.bar{
+  align-self: stretch ;
+  height: 15px;
+  border-radius: 10px;
+  background: fixed;
+}
+
+.fill{
+  height: 100%;
+  border-radius: 10px;
+  background: #087ea4
 }
