@@ -1,61 +1,54 @@
 
-import { useState, useEffect } from 'react';
+import { createContext, useState } from 'react';
 
-const API =
-  'https://api.openweathermap.org/data/2.5/weather?q=London&units=metric&appid=YOUR_ACTUAL_API_KEY';
+const ThemeContext = createContext('light');
+
+const products = ['Apples', 'Oranges', 'Bananas', 'Grapes'];
+
+function Header({ count }) {
+  return (
+    <header className="bar">
+      <h1>My App</h1>
+      <p>Items in cart: {count}</p>
+    </header>
+  );
+}
+
+function Product({ name, onAdd }) {
+  return (
+    <div className="item">
+      <h2>{name}</h2>
+      <button onClick={onAdd}>Add to Cart</button>
+    </div>
+  );
+}
+
 function App() {
-  const [weather, setWeather] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [count, setCount] = useState(0);
+  const [theme, setTheme] = useState('light');
 
-  useEffect(() => {
-    async function fetchWeather() {
-      try {
-        const response = await fetch(API);
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch weather data');
-        }
-
-        const data = await response.json();
-
-        setWeather(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchWeather();
-  }, []);
-
-  if (loading) {
-    return <h2>Loading weather...</h2>;
-  }
-
-  if (error) {
-    return <h2>Error: {error}</h2>;
+  function toggleTheme() {
+    setTheme(theme === 'light' ? 'dark' : 'light');
   }
 
   return (
-    <div className="card">
-      <h1>Weather App</h1>
+    <ThemeContext.Provider value={theme}>
+      <div className={theme}>
+        <Header count={count} />
 
-      <h2>{weather.name}</h2>
+        <button onClick={toggleTheme}>
+          Change Theme
+        </button>
 
-      <p>
-        Temperature: {Math.round(weather.main.temp - 273.15)}°C
-      </p>
-
-      <p>
-        Weather: {weather.weather[0].description}
-      </p>
-
-      <p>
-        Humidity: {weather.main.humidity}%
-      </p>
-    </div>
+        {products.map((product) => (
+          <Product
+            key={product}
+            name={product}
+            onAdd={() => setCount(count + 1)}
+          />
+        ))}
+      </div>
+    </ThemeContext.Provider>
   );
 }
 
