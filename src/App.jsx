@@ -1,54 +1,73 @@
 
-import { createContext, useState } from 'react';
+import { useReducer, useState } from "react";
 
-const ThemeContext = createContext('light');
+function reducer(notes, action) {
+  switch (action.type) {
+    case 'added':
+      return [
+        ...notes,
+        {
+          id: Date.now(),
+          text: action.text
+        }
+      ];
 
-const products = ['Apples', 'Oranges', 'Bananas', 'Grapes'];
+    case 'deleted':
+      return notes.filter(note => note.id !== action.id);
 
-function Header({ count }) {
-  return (
-    <header className="bar">
-      <h1>My App</h1>
-      <p>Items in cart: {count}</p>
-    </header>
-  );
-}
+    case 'edited':
+      return notes.map(note =>
+        note.id === action.id
+          ? { ...note, text: action.text }
+          : note
+      );
 
-function Product({ name, onAdd }) {
-  return (
-    <div className="item">
-      <h2>{name}</h2>
-      <button onClick={onAdd}>Add to Cart</button>
-    </div>
-  );
+    default:
+      throw new Error('Unknown action: ' + action.type);
+  }
 }
 
 function App() {
-  const [count, setCount] = useState(0);
-  const [theme, setTheme] = useState('light');
+  const [notes, dispatch] = useReducer(reducer, []);
+  const [text, setText] = useState('');
 
-  function toggleTheme() {
-    setTheme(theme === 'light' ? 'dark' : 'light');
+  function handleAdd() {
+    if (text.trim() === '') return;
+
+    dispatch({
+      type: 'added',
+      text: text
+    });
+
+    setText('');
   }
 
   return (
-    <ThemeContext.Provider value={theme}>
-      <div className={theme}>
-        <Header count={count} />
+    <div>
+      <h1>My Notes</h1>
 
-        <button onClick={toggleTheme}>
-          Change Theme
-        </button>
+      <input
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Enter a note"
+      />
 
-        {products.map((product) => (
-          <Product
-            key={product}
-            name={product}
-            onAdd={() => setCount(count + 1)}
-          />
-        ))}
-      </div>
-    </ThemeContext.Provider>
+      <button onClick={handleAdd}>Add Note</button>
+
+      {notes.map(note => (
+        <div key={note.id}>
+          <p>{note.text}</p>
+
+          <button
+            onClick={() =>
+              dispatch({ type: 'deleted', id: note.id })
+            }
+          >
+            Delete
+          </button>
+        </div>
+      ))}
+    </div>
   );
 }
 
