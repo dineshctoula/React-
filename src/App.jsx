@@ -1,72 +1,63 @@
 
-import { useReducer, useState } from "react";
+import {
+  Routes,
+  Route,
+  NavLink,
+} from 'react-router';
 
-function reducer(notes, action) {
-  switch (action.type) {
-    case 'added':
-      return [
-        ...notes,
-        {
-          id: Date.now(),
-          text: action.text
-        }
-      ];
+const planets = [
+  { id: 'mercury', name: 'Mercury', order: 1 },
+  { id: 'venus', name: 'Venus', order: 2 },
+  { id: 'mars', name: 'Mars', order: 3 },
+  { id: 'jupiter', name: 'Jupiter', order: 4 },
+];
 
-    case 'deleted':
-      return notes.filter(note => note.id !== action.id);
+function Home() {
+  return <h1>Welcome to the planets</h1>;
+}
 
-    case 'edited':
-      return notes.map(note =>
-        note.id === action.id
-          ? { ...note, text: action.text }
-          : note
-      );
+function Planet({ planet }) {
+  return (
+    <div>
+      <h1>{planet.name}</h1>
+      <p>Order from the Sun: {planet.order}</p>
+    </div>
+  );
+}
 
-    default:
-      throw new Error('Unknown action: ' + action.type);
-  }
+function NotFound() {
+  return <h1>404: Page not found</h1>;
 }
 
 function App() {
-  const [notes, dispatch] = useReducer(reducer, []);
-  const [text, setText] = useState('');
-
-  function handleAdd() {
-    if (text.trim() === '') return;
-
-    dispatch({
-      type: 'added',
-      text: text
-    });
-
-    setText('');
-  }
-
   return (
-    <div>
-      <h1>My Notes</h1>
+    <div className="card">
+      <nav>
+        <NavLink to="/">Home</NavLink>
 
-      <input
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder="Enter a note"
-      />
-
-      <button onClick={handleAdd}>Add Note</button>
-
-      {notes.map(note => (
-        <div key={note.id}>
-          <p>{note.text}</p>
-
-          <button
-            onClick={() =>
-              dispatch({ type: 'deleted', id: note.id })
-            }
+        {planets.map((planet) => (
+          <NavLink
+            key={planet.id}
+            to={`/planets/${planet.id}`}
           >
-            Delete
-          </button>
-        </div>
-      ))}
+            {planet.name}
+          </NavLink>
+        ))}
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+        {planets.map((planet) => (
+          <Route
+            key={planet.id}
+            path={`/planets/${planet.id}`}
+            element={<Planet planet={planet} />}
+          />
+        ))}
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </div>
   );
 }
