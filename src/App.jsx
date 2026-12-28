@@ -1,63 +1,46 @@
 
-import {
-  Routes,
-  Route,
-  NavLink,
-} from 'react-router';
+import { useState } from "react";
 
-const planets = [
-  { id: 'mercury', name: 'Mercury', order: 1 },
-  { id: 'venus', name: 'Venus', order: 2 },
-  { id: 'mars', name: 'Mars', order: 3 },
-  { id: 'jupiter', name: 'Jupiter', order: 4 },
-];
-
-function Home() {
-  return <h1>Welcome to the planets</h1>;
-}
-
-function Planet({ planet }) {
+function Modal({ title, onClose, children }) {
   return (
-    <div>
-      <h1>{planet.name}</h1>
-      <p>Order from the Sun: {planet.order}</p>
+    <div className="backdrop" onClick={onClose}>
+      <div
+        className="modal"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2>{title}</h2>
+
+        {children}
+
+        <button onClick={onClose}>
+          Close
+        </button>
+      </div>
     </div>
   );
 }
 
-function NotFound() {
-  return <h1>404: Page not found</h1>;
-}
-
 function App() {
+  const [open, setOpen] = useState(false);
+
   return (
     <div className="card">
-      <nav>
-        <NavLink to="/">Home</NavLink>
+      <h1>Your Order</h1>
 
-        {planets.map((planet) => (
-          <NavLink
-            key={planet.id}
-            to={`/planets/${planet.id}`}
-          >
-            {planet.name}
-          </NavLink>
-        ))}
-      </nav>
+      <p>2 mangoes and a box of strawberries.</p>
 
-      <Routes>
-        <Route path="/" element={<Home />} />
+      <button onClick={() => setOpen(true)}>
+        Open details
+      </button>
 
-        {planets.map((planet) => (
-          <Route
-            key={planet.id}
-            path={`/planets/${planet.id}`}
-            element={<Planet planet={planet} />}
-          />
-        ))}
-
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      {open && (
+        <Modal
+          title="Order Details"
+          onClose={() => setOpen(false)}
+        >
+          <p>Delivery: tomorrow, between 9 and 12.</p>
+        </Modal>
+      )}
     </div>
   );
 }
